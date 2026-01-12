@@ -1,0 +1,101 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="Site.Master.cs" Inherits="Site" %>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>TaskPro Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <asp:ContentPlaceHolder id="head" runat="server"></asp:ContentPlaceHolder>
+    <style>
+        /* Custom scrollbar for sidebar */
+        .sidebar-scroll::-webkit-scrollbar { width: 4px; }
+        .sidebar-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans antialiased">
+    <form id="form1" runat="server">
+        <div class="flex min-h-screen">
+            
+            <aside class="w-64 bg-slate-900 text-white flex-shrink-0 shadow-2xl flex flex-col sticky top-0 h-screen">
+                <div class="p-6 flex items-center space-x-3">
+                    <div class="bg-blue-600 p-2 rounded-lg">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                        </svg>
+                    </div>
+                    <span class="text-xl font-bold tracking-wider text-blue-400">TASKPRO</span>
+                </div>
+                
+                <nav class="flex-1 px-4 mt-4 space-y-1 sidebar-scroll overflow-y-auto">
+                    <a href="/Dashboard.aspx" class="flex items-center px-4 py-3 text-slate-300 hover:bg-slate-800 hover:text-white rounded-xl transition duration-200 group">
+                        <span class="font-medium">Dashboard</span>
+                    </a>
+
+                    <asp:PlaceHolder ID="phAdminLinks" runat="server" Visible="false">
+                        <div class="pt-6 pb-2 px-4 text-xs font-semibold text-slate-500 uppercase tracking-widest">Admin Control</div>
+                        <a href="/Admin/ManageUsers.aspx" class="flex items-center px-4 py-3 text-slate-300 hover:bg-slate-800 hover:text-white rounded-xl transition">
+                            <span class="font-medium">Manage Users</span>
+                        </a>
+                        <a href="/Admin/ManageProjects.aspx" class="flex items-center px-4 py-3 text-slate-300 hover:bg-slate-800 hover:text-white rounded-xl transition">
+                            <span class="font-medium">System Projects</span>
+                        </a>
+                        <a href="/Admin/SystemReports.aspx" class="flex items-center px-4 py-3 text-slate-300 hover:bg-slate-800 hover:text-white rounded-xl transition">
+                            <span class="font-medium">System Reports</span>
+                        </a>
+                    </asp:PlaceHolder>
+
+                    <asp:PlaceHolder ID="phManagerLinks" runat="server" Visible="false">
+    <div class="pt-6 pb-2 px-4 text-xs font-semibold text-slate-500 uppercase tracking-widest">Management</div>
+    <a href="/Manager/CreateProject.aspx" class="flex items-center px-4 py-3 text-slate-300 hover:bg-slate-800 hover:text-white rounded-xl transition">
+        <span class="font-medium">Create Project</span>
+    </a>
+    <a href="/Manager/AssignTasks.aspx" class="flex items-center px-4 py-3 text-slate-300 hover:bg-slate-800 hover:text-white rounded-xl transition">
+        <span class="font-medium">Assign Tasks</span>
+    </a>
+    <a href="/Manager/ManageTasks.aspx" class="flex items-center px-4 py-3 text-slate-300 hover:bg-slate-800 hover:text-white rounded-xl transition">
+        <span class="font-medium">Task Status</span>
+    </a>
+</asp:PlaceHolder>
+
+                    <asp:PlaceHolder ID="phMemberLinks" runat="server" Visible="false">
+                        <div class="pt-6 pb-2 px-4 text-xs font-semibold text-slate-500 uppercase tracking-widest">Workspace</div>
+                        <a href="/Member/MyTasks.aspx" class="flex items-center px-4 py-3 text-slate-300 hover:bg-slate-800 hover:text-white rounded-xl transition">
+                            <span class="font-medium">My Tasks</span>
+                        </a>
+                    </asp:PlaceHolder>
+                </nav>
+
+                <div class="p-4 border-t border-slate-800 bg-slate-900/50">
+                    <div class="flex items-center space-x-3 px-2 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold uppercase">
+                            <asp:Literal ID="litAvatar" runat="server"></asp:Literal>
+                        </div>
+                        <div class="overflow-hidden">
+                            <p class="text-sm font-bold text-white truncate"><asp:Literal ID="litUserName" runat="server"></asp:Literal></p>
+                            <p class="text-xs text-slate-500"><asp:Literal ID="litUserRole" runat="server"></asp:Literal></p>
+                        </div>
+                    </div>
+                    <asp:LinkButton ID="btnLogout" runat="server" OnClick="btnLogout_Click" 
+                        CssClass="flex w-full items-center justify-center px-4 py-2 text-sm font-bold text-red-400 bg-red-400/10 hover:bg-red-400 hover:text-white rounded-xl transition-all duration-200">
+                        Sign Out
+                    </asp:LinkButton>
+                </div>
+            </aside>
+
+            <div class="flex-1 flex flex-col">
+                <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-8 sticky top-0 z-10">
+                    <h2 class="text-slate-500 font-medium italic">Welcome to your task overview...</h2>
+                    <div class="flex items-center space-x-4">
+                        <div class="h-8 w-px bg-slate-200"></div>
+                        <span class="text-sm text-slate-500 font-medium"><%= DateTime.Now.ToString("D") %></span>
+                    </div>
+                </header>
+
+                <main class="p-8">
+                    <asp:ContentPlaceHolder id="MainContent" runat="server"></asp:ContentPlaceHolder>
+                </main>
+            </div>
+        </div>
+    </form>
+</body>
+</html>
